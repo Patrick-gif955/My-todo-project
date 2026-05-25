@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h3 class="logo"><i>My List</i></h3>
+
+        <section class="nav">
+          <ul class="nav-desktop">
+            <li data-tab="home" class="nav-item active">
+              <img src="images/home.svg" alt="Home" /> Home
+              <span class="badge" id="badge-home"></span>
+            </li>
+            <li data-tab="urgent" class="nav-item">
+              <img src="images/urgent.svg" alt="Urgent" />Urgent
+              <span class="badge" id="badge-urgent">5</span>
+            </li>
+            <li data-tab="work" class="nav-item">
+              <img src="images/work.svg" alt="Work" /> Work
+              <span class="badge" id="badge-work"></span>
+            </li>
+            <li data-tab="leisure" class="nav-item">
+              <img src="images/leisure.svg" alt="Leisure" /> Leisure
+              <span class="badge" id="badge-leisure"></span>
+            </li>
+          </ul>
+
+          <button class="menu" id="menu-bar" aria-label="open menu">
+            <img src="images/menu.svg" alt="menu" />
+          </button>
+        </section>
+      </header>
+
+      <div class="mobile-overlay" id="mobile-overlay"></div>
+      <div class="mobile-menu" id="mobile-drawer">
+        <button class="closeBtn" id="drawer-close-btn" aria-label="close menu">
+          <img src="images/close.svg" alt="close button" />
+        </button>
+
+        <ul>
+          <li data-tab="home" class="drawer-item active">
+            <img src="images/home.svg" alt="" /> Home
+            <span class="badge" id="badge-home-m"></span>
+          </li>
+          <li data-tab="urgent" class="drawer-item">
+            <img src="images/urgent.svg" alt="" /> Urgent
+            <span class="badge" id="badge-urgent-m"></span>
+          </li>
+          <li data-tab="work" class="drawer-item">
+            <img src="images/work.svg" alt="" /> Work
+            <span class="badge" id="badge-work-m"></span>
+          </li>
+          <li data-tab="leisure" class="drawer-item">
+            <img src="images/leisure.svg" alt="" /> Leisure
+            <span class="badge" id="badge-leisure-m"></span>
+          </li>
+        </ul>
+      </div>
+
+      <main class="content">
+        <section class="view active" data-view="home">
+          <div class="view-header">
+            <div class="view-accent-bar"></div>
+            <h2 class="view-title">Home Tasks</h2>
+          </div>
+
+          <div class="task-form">
+            <div class="normal-input">
+              <input
+                class="task-input"
+                type="text"
+                id="input-home"
+                data-category="home"
+                placeholder="Add a task…"
+              />
+              <button class="tickBtn" data-category="home">
+                <img src="images/plus.svg" alt="Add task" />
+              </button>
+            </div>
+          </div>
+
+          <ul class="normal-list" id="list-home"></ul>
+          <div class="empty-state" id="empty-home">
+            <span class="empty-icon">📭</span>
+            <p>No home tasks yet. Add a task to get started.</p>
+          </div>
+        </section>
+
+        <!-- urgent category -->
+
+        <section class="view" data-view="urgent">
+          <div class="view-header">
+            <div class="view-accent-bar"></div>
+            <h2 class="view-title">Urgent</h2>
+          </div>
+
+          <div class="task-form">
+            <div class="normal-input">
+              <input
+                class="task-input"
+                type="text"
+                id="input-urgent"
+                data-category="urgent"
+                placeholder="Add an urgent task…"
+              />
+
+              <input
+                class="due-input"
+                type="datetime-local"
+                name=""
+                id="due-urgent"
+                placeholder="set due date & time  "
+              />
+              <button class="tickBtn" data-category="urgent">
+                <img src="images/plus.svg" alt="Add task" />
+              </button>
+            </div>
+          </div>
+
+          <ul class="normal-list" id="list-urgent"></ul>
+          <div class="empty-state" id="empty-urgent">
+            <span class="empty-icon">⚡</span>
+            <p>No urgent tasks yet. Add something urgent to your list.</p>
+          </div>
+        </section>
+
+        <!-- work category -->
+
+        <section class="view" data-view="work">
+          <div class="view-header">
+            <div class="view-accent-bar"></div>
+            <h2 class="view-title">Work</h2>
+          </div>
+
+          <div class="task-form">
+            <div class="normal-input">
+              <input
+                class="task-input"
+                type="text"
+                id="input-work"
+                data-category="work"
+                placeholder="Add a work task…"
+              />
+              <input
+                class="due-input"
+                type="datetime-local"
+                id="due-work"
+                title="Set due date & time"
+              />
+              <button class="tickBtn" data-category="work">
+                <img src="images/plus.svg" alt="Add task" />
+              </button>
+            </div>
+          </div>
+
+          <ul class="normal-list" id="list-work"></ul>
+          <div class="empty-state" id="empty-work">
+            <span class="empty-icon">💼</span>
+            <p>No work tasks yet. Add your next work item.</p>
+          </div>
+        </section>
+
+        <!-- leisure category -->
+
+        <section class="view" data-view="leisure">
+          <div class="view-header">
+            <div class="view-accent-bar"></div>
+            <h2 class="view-title">Leisure</h2>
+          </div>
+
+          <div class="task-form">
+            <div class="normal-input">
+              <input
+                class="task-input"
+                type="text"
+                id="input-leisure"
+                data-category="leisure"
+                placeholder="Add a leisure task…"
+              />
+              <button class="tickBtn" data-category="leisure">
+                <img src="images/plus.svg" alt="Add task" />
+              </button>
+            </div>
+          </div>
+
+          <ul class="normal-list" id="list-leisure"></ul>
+          <div class="empty-state" id="empty-leisure">
+            <span class="empty-icon">🎈</span>
+            <p>No leisure tasks yet. Add something fun to do.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
