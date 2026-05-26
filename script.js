@@ -10,6 +10,13 @@ const loadTasksFromStorage = () => {
   const storedTasks = localStorage.getItem('tasks');
   if (!storedTasks) return;
 
+  try {
+    tasks = JSON.parse(storedTasks);
+    tasks.forEach(renderTasks);
+  } catch (error) {
+    console.error('Error parsing tasks from storage:', error);
+    localStorage.removeItem('tasks');
+  }
   tasks = JSON.parse(storedTasks);
   tasks.forEach(renderTasks);
 
@@ -131,7 +138,7 @@ const renderTasks = task => {
     </div>
   `;
   const ul = document.querySelector(`#list-${task.category}`);
-
+  if (!ul) return;
   ul.appendChild(li);
 
   updateBadgeCount(task.category);
