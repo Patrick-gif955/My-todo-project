@@ -13,14 +13,11 @@ const loadTasksFromStorage = () => {
   try {
     tasks = JSON.parse(storedTasks);
     tasks.forEach(renderTasks);
+    ['home', 'urgent', 'work', 'leisure'].forEach(updateEmptyState);
   } catch (error) {
     console.error('Error parsing tasks from storage:', error);
     localStorage.removeItem('tasks');
   }
-  tasks = JSON.parse(storedTasks);
-  tasks.forEach(renderTasks);
-
-  ['home', 'urgent', 'work', 'leisure'].forEach(updateEmptyState);
 };
 
 function openMobileNav() {
@@ -177,22 +174,6 @@ const addTasks = () => {
     tasks.push(tasKData);
     saveTaskStorage();
     renderTasks(tasKData);
-    // const li = document.createElement('li');
-    // li.classList.add('task-item');
-    // li.innerHTML = `<input type='checkbox' class='task-checkbox'>
-    //   <div class='task-body'><span class='task-text'>${taskText}</span>
-    //   ${
-    //     dueDate
-    //       ? `<span class='due-badge upcoming' data-due="${dueDate}">
-    //       Calculating...
-    //     </span>`
-    //       : ''
-    //   }
-    //   </div>
-    //   <div class='task-actions'><button class='icon-btn edit-btn'><img  src='images/edit.svg' alt='edit'/></button><button class='icon-btn'><img class='delete-btn' src='images/delete.svg' alt='delete'/></button></div>`;
-
-    // const ul = document.querySelector(`#list-${category}`);
-    // ul.appendChild(li);
     updateBadgeCount(category);
     input.value = '';
     if (dueInput) {
@@ -272,6 +253,7 @@ const initTaskCompletion = () => {
         }
         taskItem.classList.toggle('completed', checkbox.checked);
         saveTaskStorage();
+        updateBadgeCount(task.category);
       }
     });
   });
@@ -300,6 +282,7 @@ function taskActions() {
         saveTaskStorage();
         const category = parentList.id.replace('list-', '');
         updateBadgeCount(category);
+        updateEmptyState(category);
         return;
       }
 
@@ -311,7 +294,11 @@ function taskActions() {
         const newText = input ? input.value.trim() : currentText;
         const finalText = newText !== '' ? newText : currentText;
 
+        const dueBadge = taskBody.querySelector('.due-badge');
         taskBody.innerHTML = `<span class='task-text'>${finalText}</span>`;
+        if (dueBadge) {
+          taskBody.appendChild(dueBadge);
+        }
         saveBtn.classList.remove('save-btn');
         saveBtn.classList.add('edit-btn');
         saveBtn.innerHTML = `<img src='images/edit.svg' alt='edit'/>`;
@@ -326,14 +313,20 @@ function taskActions() {
       if (editBtn) {
         const taskText = taskItem.querySelector('.task-text');
         const taskBody = taskItem.querySelector('.task-body');
+        const dueBadge = taskBody.querySelector('.due-badge');
+
+        if (taskBody.querySelector('.task-edit-input')) return;
+
         let isSaveClick = false;
 
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'task-edit-input';
-        input.value = taskText.textContent;
+        input.value = taskText ? taskText.textContent : '';
 
         let hasSaved = false;
+
+        if (taskText) taskText.replaceWith(input);
 
         const saveEdit = () => {
           if (hasSaved) return;
@@ -343,7 +336,10 @@ function taskActions() {
           const newText = input ? input.value.trim() : taskText.textContent;
           const finalText = newText !== '' ? newText : taskText.textContent;
 
-          taskBody.innerHTML = `<span class='task-text'>${finalText}</span>`;
+          const newSpan = document.createElement('span');
+          newSpan.className = 'task-text';
+          newSpan.textContent = finalText;
+          input.replaceWith(newSpan);
           editBtn.classList.remove('save-btn');
           editBtn.classList.add('edit-btn');
           editBtn.innerHTML = `<img src='images/edit.svg' alt='edit'/>`;
@@ -356,6 +352,7 @@ function taskActions() {
 
         taskBody.innerHTML = '';
         taskBody.appendChild(input);
+        if (dueBadge) taskBody.appendChild(dueBadge);
 
         editBtn.classList.remove('edit-btn');
         editBtn.classList.add('save-btn');
@@ -398,27 +395,19 @@ function taskActions() {
 }
 
 const updateBadgeCount = category => {
-  const taskList = document.querySelector(`#list-${category}`);
-  const totalTasks = taskList.querySelectorAll('.task-item').length;
+  const count = tasks.filter(
+    task => task.category === category && !task.completed,
+  ).length;
 
   const desktopBadge = document.querySelector(`#badge-${category}`);
   const mobileBadge = document.querySelector(`#badge-${category}-m`);
 
-  desktopBadge.textContent = totalTasks;
-  mobileBadge.textContent = totalTasks;
-
-  if (totalTasks > 0) {
-    desktopBadge.style.display = 'flex';
-    desktopBadge.style.alignItems = 'center';
-  } else {
-    desktopBadge.style.display = 'none';
-  }
-  if (totalTasks > 0) {
-    mobileBadge.style.display = 'flex';
-    mobileBadge.style.alignItems = 'center';
-  } else {
-    mobileBadge.style.display = 'none';
-  }
+  [desktopBadge, mobileBadge].forEach(badge => {
+    if (!badge) return;
+    badge.textContent = count > 0 ? count : '';
+    badge.style.display = count > 0 ? 'flex' : 'none';
+    badge.style.alignItems = 'center';
+  });
 
   updateEmptyState(category);
 };
@@ -433,6 +422,7 @@ const updateEmptyState = category => {
 
 const updateDueDate = () => {
   const dueBadges = document.querySelectorAll('.due-badge');
+
   dueBadges.forEach(badge => {
     const taskItem = badge.closest('li.task-item');
     if (taskItem && taskItem.classList.contains('completed')) {

@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <title>My List</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -80,7 +83,11 @@
                 placeholder="Add a task…"
               />
               <button class="tickBtn" data-category="home">
-                <img src="images/plus.svg" alt="Add task" />
+                <img
+                  src="images/plus.svg"
+                  alt="Add task"
+                  aria-label="Add task"
+                />
               </button>
             </div>
           </div>
@@ -115,10 +122,16 @@
                 type="datetime-local"
                 name=""
                 id="due-urgent"
-                placeholder="set due date & time  "
+                placeholder="Set a due date and time"
+                title="Set the due date and time for this urgent task"
+                aria-label="Urgent task due date and time"
               />
               <button class="tickBtn" data-category="urgent">
-                <img src="images/plus.svg" alt="Add task" />
+                <img
+                  src="images/plus.svg"
+                  alt="Add task"
+                  aria-label="Add task"
+                />
               </button>
             </div>
           </div>
@@ -151,7 +164,9 @@
                 class="due-input"
                 type="datetime-local"
                 id="due-work"
-                title="Set due date & time"
+                placeholder="Set a due date and time"
+                title="Set the due date and time for this work task"
+                aria-label="Work task due date and time"
               />
               <button class="tickBtn" data-category="work">
                 <img src="images/plus.svg" alt="Add task" />
